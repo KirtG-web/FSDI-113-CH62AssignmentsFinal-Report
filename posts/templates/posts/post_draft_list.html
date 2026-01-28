@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Draft Posts{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Draft Posts</h1>
+
+    {% for post in posts %}
+    <div class="mb-3">
+        <h5><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h5>
+        <small class="text-muted">Created on {{ post.created_on|date:"M d, Y" }}</small>
+    </div>
+    {% empty %}
+    <p>No draft posts.</p>
+    {% endfor %}
+</div>
+{% endblock %}
